@@ -1,3 +1,4 @@
+
 name: Build AI SDO RZD APK
 
 on:
@@ -20,8 +21,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      
       - name: Настроить Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Установить Android SDK компоненты
         run: |
           yes | sdkmanager --licenses
           sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
@@ -30,6 +33,11 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
+
+      - name: Проверить файлы проекта
+        run: |
+          ls -la
+          ls -la app
 
       - name: Собрать APK
         run: gradle assembleDebug
